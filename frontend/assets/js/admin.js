@@ -609,13 +609,20 @@ document.addEventListener('DOMContentLoaded', () => {
             showLoginView();
             return;
         }
+        let me;
         try {
-            const me = await apiFetch('/api/auth/me');
-            showDashboardView(me.admin);
-            await loadEnquiries();
+            me = await apiFetch('/api/auth/me');
         } catch {
             setToken('');
             showLoginView();
+            return;
+        }
+
+        showDashboardView(me.admin);
+        try {
+            await loadEnquiries();
+        } catch (err) {
+            showToast(err.message || 'Unable to load enquiries.', 'error');
         }
     })();
 });

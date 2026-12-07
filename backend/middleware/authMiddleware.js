@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
+const connectDB = require('../config/db');
 
 async function protectAdmin(req, res, next) {
     try {
@@ -19,8 +20,9 @@ async function protectAdmin(req, res, next) {
         }
 
         const decoded = jwt.verify(token, secret);
+        await connectDB();
         const admin = await Admin.findById(decoded.id).select('-password');
-        if (!admin) {
+        if (!admin || admin.role !== 'admin') {
             return res.status(401).json({
                 ok: false,
                 error: 'Session invalid or account no longer exists.'

@@ -29,11 +29,14 @@ function notFoundHandler(req, res, next) {
 </body>
 </html>`);
     }
-    return next();
+    return res.status(404).json({
+        ok: false,
+        error: `Route not found: ${req.method} ${req.originalUrl}`
+    });
 }
 
 function errorHandler(err, req, res, _next) {
-    let statusCode = err.statusCode || 500;
+    let statusCode = err.statusCode || err.status || 500;
     let message = err.message || 'Internal server error.';
     let errors = err.errorsMap || undefined;
 
@@ -53,10 +56,16 @@ function errorHandler(err, req, res, _next) {
     } else if (err.type === 'entity.parse.failed') {
         statusCode = 400;
         message = 'Invalid JSON request payload.';
+    } else if (err.type === 'entity.too.large') {
+        statusCode = 413;
+        message = 'Request payload is too large.';
     }
 
-    if (process.env.NODE_ENV !== 'production' && statusCode >= 500) {
+    if (statusCode >= 500) {
         console.error('Unhandled error:', err);
+        if (process.env.NODE_ENV === 'production') {
+            message = 'Internal server error. Please try again later.';
+        }
     }
 
     res.status(statusCode).json({

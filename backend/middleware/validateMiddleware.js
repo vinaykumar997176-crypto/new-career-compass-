@@ -66,10 +66,14 @@ function validateStatusUpdate(req, res, next) {
     }
 
     if (body.adminNotes !== undefined) {
-        if (typeof body.adminNotes !== 'string' || body.adminNotes.trim().length > 1000) {
+        if (
+            typeof body.adminNotes !== 'string' ||
+            body.adminNotes.trim().length > 1000 ||
+            /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(body.adminNotes)
+        ) {
             return res.status(400).json({
                 ok: false,
-                error: 'Admin notes must be a string up to 1000 characters.'
+                error: 'Admin notes must be valid text up to 1000 characters.'
             });
         }
         updates.adminNotes = body.adminNotes.trim();
@@ -91,7 +95,7 @@ function validateLoginInput(req, res, next) {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const password = typeof body.password === 'string' ? body.password : '';
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 1) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 1 || password.length > 128) {
         return res.status(400).json({
             ok: false,
             error: 'Valid email and password are required.'

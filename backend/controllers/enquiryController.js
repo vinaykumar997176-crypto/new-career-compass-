@@ -53,8 +53,15 @@ async function getEnquiries(req, res, next) {
         const { search = '', status = 'all' } = req.query;
         const filter = {};
 
-        if (typeof status === 'string' && STATUSES.includes(status.trim())) {
-            filter.status = status.trim();
+        if (typeof status === 'string' && status.trim() !== '' && status.trim() !== 'all') {
+            const normalizedStatus = status.trim();
+            if (!STATUSES.includes(normalizedStatus)) {
+                return res.status(400).json({
+                    ok: false,
+                    error: 'Status filter must be one of: all, pending, contacted, enrolled.'
+                });
+            }
+            filter.status = normalizedStatus;
         }
 
         if (typeof search === 'string' && search.trim().length > 0) {

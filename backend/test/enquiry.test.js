@@ -1,12 +1,20 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
+const mongoose = require('mongoose');
 const {
     validateEnquiryInput,
     validateStatusUpdate,
     validateLoginInput
 } = require('../middleware/validateMiddleware');
 const { notFoundHandler, errorHandler } = require('../middleware/errorMiddleware');
-const { app } = require('../server');
+const serverModule = require('../server');
+const { app } = serverModule;
+
+test('server module exports an Express application handler directly for serverless runtimes', () => {
+    assert.equal(typeof serverModule, 'function');
+    assert.equal(serverModule, app);
+    assert.equal(typeof serverModule.startServer, 'function');
+});
 
 function runMiddleware(middleware, reqOverrides = {}) {
     const req = { body: {}, ...reqOverrides };
@@ -84,6 +92,11 @@ test('status update validation checks status, adminNotes, and non-empty updates'
     const badStatus = runMiddleware(validateStatusUpdate, { body: { status: 'archived' } });
     assert.equal(badStatus.result.statusCode, 400);
 
+    const badNotes = runMiddleware(validateStatusUpdate, {
+        body: { adminNotes: 'bad\u0000notes' }
+    });
+    assert.equal(badNotes.result.statusCode, 400);
+
     const valid = runMiddleware(validateStatusUpdate, {
         body: { status: 'contacted', adminNotes: '  Scheduled call for tomorrow.  ' }
     });
@@ -94,9 +107,14 @@ test('status update validation checks status, adminNotes, and non-empty updates'
     });
 });
 
-test('login validation normalizes email and rejects missing credentials', () => {
+test('login validation normalizes email and rejects missing or oversized credentials', () => {
     const missing = runMiddleware(validateLoginInput, { body: { email: 'admin@example.com', password: '' } });
     assert.equal(missing.result.statusCode, 400);
+
+    const oversized = runMiddleware(validateLoginInput, {
+        body: { email: 'admin@example.com', password: 'x'.repeat(129) }
+    });
+    assert.equal(oversized.result.statusCode, 400);
 
     const valid = runMiddleware(validateLoginInput, {
         body: { email: ' ADMIN@example.com ', password: 'secret-password' }
@@ -117,10 +135,35 @@ test('error and notFound middleware format API errors consistently', () => {
     assert.equal(api404.result.statusCode, 404);
     assert.equal(api404.result.body.ok, false);
 
+    const post404 = runMiddleware(notFoundHandler, {
+        path: '/missing-page',
+        method: 'POST',
+        originalUrl: '/missing-page',
+        accepts: () => false
+    });
+    assert.equal(post404.result.statusCode, 404);
+    assert.equal(post404.result.body.ok, false);
+
     const castRes = { statusCode: null, body: null, status(c) { this.statusCode = c; return this; }, json(b) { this.body = b; return this; } };
     errorHandler({ name: 'CastError' }, {}, castRes, () => {});
     assert.equal(castRes.statusCode, 400);
     assert.equal(castRes.body.error, 'Invalid resource identifier.');
+
+    const largeRes = { statusCode: null, body: null, status(c) { this.statusCode = c; return this; }, json(b) { this.body = b; return this; } };
+    errorHandler({ type: 'entity.too.large' }, {}, largeRes, () => {});
+    assert.equal(largeRes.statusCode, 413);
+
+    const prevEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+        const prod500Res = { statusCode: null, body: null, status(c) { this.statusCode = c; return this; }, json(b) { this.body = b; return this; } };
+        errorHandler(new Error('sensitive internal secret failure'), {}, prod500Res, () => {});
+        assert.equal(prod500Res.statusCode, 500);
+        assert.doesNotMatch(prod500Res.body.error, /sensitive internal secret failure/);
+    } finally {
+        if (prevEnv === undefined) delete process.env.NODE_ENV;
+        else process.env.NODE_ENV = prevEnv;
+    }
 });
 
 test('API endpoints reject unauthorized admin calls and invalid enquiries cleanly', async () => {
@@ -135,8 +178,15 @@ test('API endpoints reject unauthorized admin calls and invalid enquiries cleanl
         assert.equal(typeof healthBody.ok, 'boolean');
         assert.ok(['healthy', 'degraded'].includes(healthBody.status));
 
+        const adminPageRes = await fetch(`${baseUrl}/admin`);
+        assert.equal(adminPageRes.status, 200);
+        assert.match(await adminPageRes.text(), /Administrator Sign In/);
+
         const unauthRes = await fetch(`${baseUrl}/api/enquiries`);
         assert.equal(unauthRes.status, 401);
+
+        const unauthMeRes = await fetch(`${baseUrl}/api/auth/me`);
+        assert.equal(unauthMeRes.status, 401);
 
         const badEnquiryRes = await fetch(`${baseUrl}/api/enquiries`, {
             method: 'POST',
@@ -151,6 +201,9 @@ test('API endpoints reject unauthorized admin calls and invalid enquiries cleanl
         await new Promise((resolve, reject) => {
             server.close((error) => (error ? reject(error) : resolve()));
         });
+        if (mongoose.connection.readyState !== 0) {
+            await mongoose.connection.close();
+        }
     }
 });
 

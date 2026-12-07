@@ -62,7 +62,10 @@ async function sendContactEmail(contact, options = {}) {
         throw error;
     }
 
-    const secure = env.SMTP_SECURE === undefined ? port === 465 : env.SMTP_SECURE === 'true';
+    const secure =
+        env.SMTP_SECURE === undefined || env.SMTP_SECURE === ''
+            ? port === 465
+            : env.SMTP_SECURE === 'true';
     const transporter = (options.createTransport || nodemailer.createTransport)({
         host: env.SMTP_HOST,
         port,

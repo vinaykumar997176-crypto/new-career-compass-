@@ -293,8 +293,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (!response.ok || !data.ok) {
                     if (data.errors && typeof data.errors === 'object') {
+                        const fieldAlias = {
+                            fullName: 'full-name',
+                            currentStage: 'current-stage',
+                            enquiryType: 'enquiry-type'
+                        };
                         Object.entries(data.errors).forEach(([fieldId, msg]) => {
-                            setFieldError(fieldId, msg);
+                            setFieldError(fieldAlias[fieldId] || fieldId, msg);
                         });
                     }
                     setAlertBanner(
@@ -322,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch {
                 setAlertBanner(
                     formAlert,
-                    'Could not connect to the backend server. Ensure the Express server is running and try again.'
+                    'Could not connect to the server. Please check your connection and try again.'
                 );
             } finally {
                 isSubmitting = false;

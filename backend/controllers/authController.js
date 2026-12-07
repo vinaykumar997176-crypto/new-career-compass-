@@ -11,21 +11,45 @@ function signToken(adminId) {
     });
 }
 
+let seedPromise = null;
+
 async function ensureSeedAdmin() {
-    const count = await Admin.countDocuments();
-    if (count > 0) return;
-
-    const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-    const password = (process.env.ADMIN_PASSWORD || '').trim();
-    const name = (process.env.ADMIN_NAME || 'Academy Admin').trim();
-
-    if (!email || !password) {
-        console.warn('No admin user exists and ADMIN_EMAIL / ADMIN_PASSWORD are not set.');
-        return;
+    if (seedPromise) {
+        return seedPromise;
     }
 
-    await Admin.create({ name, email, password });
-    console.log(`Seeded initial admin account: ${email}`);
+    seedPromise = (async () => {
+        const count = await Admin.countDocuments();
+        if (count > 0) return;
+
+        const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+        const password = (process.env.ADMIN_PASSWORD || '').trim();
+        const name = (process.env.ADMIN_NAME || 'Academy Admin').trim();
+
+        if (!email || !password) {
+            console.warn('No admin user exists and ADMIN_EMAIL / ADMIN_PASSWORD are not set.');
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8) {
+            console.warn('Skipping initial admin seed: ADMIN_EMAIL must be valid and ADMIN_PASSWORD at least 8 characters.');
+            return;
+        }
+
+        try {
+            await Admin.create({ name, email, password });
+            console.log(`Seeded initial admin account: ${email}`);
+        } catch (err) {
+            if (err && err.code === 11000) {
+                return;
+            }
+            throw err;
+        }
+    })().catch((err) => {
+        seedPromise = null;
+        throw err;
+    });
+
+    return seedPromise;
 }
 
 async function login(req, res, next) {
