@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Career Compass Academy helps fresh graduates and job seekers bridge the gap from campus to corporate with live online interview mastery, workplace etiquette, and honest 1-on-1 mentorship.">
+    <title>Career Compass Academy | Bridge the Gap from Campus to Corporate</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBBF24' stroke-width='2'%3E%3Crect width='24' height='24' rx='6' fill='%230B192C' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpolygon points='15.24 8.76 13.62 13.62 8.76 15.24 10.38 10.38 15.24 8.76' fill='%23FBBF24' stroke='none'/%3E%3C/svg%3E">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070F1E',
+                            900: '#0B192C',
+                            800: '#132846',
+                            700: '#1E3E62',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-700 font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom Compass SVG Icon -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"></polygon>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-lg sm:text-xl text-navy-900 tracking-tight block leading-none">
+                            Career Compass
+                        </span>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-gold-600 block mt-0.5">
+                            Academy
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center space-x-5">
+                    <a href="#philosophy" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Our Approach</a>
+                    <a href="#curriculum" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Flagship Curriculum</a>
+                    <a href="#mentorship-edge" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Mentorship Edge</a>
+                    <a href="#enrollment" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Enrollment Process</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">FAQs</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Contact Us</a>
+                </nav>
+
+                <!-- Desktop Primary CTA -->
+                <div class="hidden xl:flex items-center">
+                    <a href="#apply" data-enquiry-intent="apply" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-navy-950 bg-gold-500 hover:bg-gold-400 shadow-sm hover:shadow transition-all duration-200">
+                        Enquire / Apply Now
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="flex items-center xl:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu" class="p-2.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#philosophy" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Our Approach</a>
+            <a href="#curriculum" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Flagship Curriculum</a>
+            <a href="#mentorship-edge" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Mentorship Edge</a>
+            <a href="#enrollment" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Enrollment Process</a>
+            <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">FAQs</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Contact Us</a>
+            <div class="pt-3 px-2">
+                <a href="#apply" data-enquiry-intent="apply" class="mobile-nav-link block w-full text-center px-5 py-3.5 rounded-xl text-base font-bold text-navy-950 bg-gold-500 hover:bg-gold-400 shadow-sm">
+                    Enquire / Apply Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-pattern relative overflow-hidden text-white pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <!-- Decorative Ambient Glow -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-navy-700 text-gold-400 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        Live Online Corporate Readiness &amp; Mentorship
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.15] text-white mb-6">
+                        Bridge the Gap Between <span class="text-gold-400">Campus &amp; Corporate.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Practical interview training, authentic workplace etiquette, and honest 1-on-1 mentorship for fresh graduates and job seekers aiming for MNC roles—built on <strong class="text-white font-semibold">real corporate experience</strong> rather than empty academic credentials.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#apply" data-enquiry-intent="guidance" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-bold text-navy-950 bg-gold-500 hover:bg-gold-400 shadow-lg shadow-gold-500/20 transition-all">
+                            Book Free Guidance Call
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </a>
+                        <a href="#curriculum" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-semibold text-white bg-navy-800 hover:bg-navy-700 border border-navy-700 transition-all">
+                            Explore 4-Module Curriculum
+                        </a>
+                    </div>
+
+                    <!-- Key Highlights Strip -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-navy-800 text-left">
+                        <div class="flex items-center gap-3 bg-navy-800/50 p-3 rounded-xl border border-navy-700/60">
+                            <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">100% Live Online</p>
+                                <p class="text-xs text-slate-400">Interactive cohorts</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-navy-800/50 p-3 rounded-xl border border-navy-700/60">
+                            <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Real Corporate Mentors</p>
+                                <p class="text-xs text-slate-400">Practical MNC insights</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-navy-800/50 p-3 rounded-xl border border-navy-700/60">
+                            <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Practical Mock Drills</p>
+                                <p class="text-xs text-slate-400">1-on-1 feedback loops</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Corporate Readiness Snapshot Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-800/90 backdrop-blur-md border border-navy-700 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-navy-700 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Flagship Cohort</span>
+                                <h2 class="font-heading text-xl font-bold text-white mt-0.5">MNC Career Launchpad</h2>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                Enrolling Now
+                            </span>
+                        </div>
+
+                        <ul class="space-y-4 mb-6">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Honest Career Direction</p>
+                                    <p class="text-xs text-slate-300">Discover which corporate roles actually fit your strengths—no false promises.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Interview &amp; HR Round Mastery</p>
+                                    <p class="text-xs text-slate-300">Answer behavioral and situational questions with clarity and structure.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Unspoken Office Etiquette</p>
+                                    <p class="text-xs text-slate-300">Master email tone, Teams/Zoom etiquette, and stakeholder communication.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Small Batch Mentorship</p>
+                                    <p class="text-xs text-slate-300">Capped cohort size so every graduate gets individualized mock evaluations.</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="bg-navy-900/90 rounded-xl p-4 border border-navy-700/80 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400">Format &amp; Schedule</p>
+                                <p class="text-sm font-semibold text-white">Live Weekend / Evening Online</p>
+                            </div>
+                            <a href="#apply" data-enquiry-intent="brochure" class="text-sm font-bold text-gold-400 hover:text-gold-300 underline underline-offset-4">
+                                Request Brochure &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THE "REAL EXPERIENCE" PHILOSOPHY ==================== -->
+    <section id="philosophy" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Why Career Compass Academy</span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                    Built on Real Corporate Experience, Not Empty Hype
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Colleges teach theory. Generic coaching centers sell fake "100% placement" guarantees. We bridge the real gap: how MNC hiring managers actually evaluate freshers, and how corporate teams work on Day 1.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-navy-700/40 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-navy-900 mb-3">Practitioner-Led Mentorship</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Learn directly from mentors who have worked inside corporate MNC ecosystems—sharing how hiring panels, managers, and teams actually think, not textbook definitions.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-navy-700/40 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-navy-900 mb-3">Radical Honesty, Zero Hype</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        We never sell fake "100% placement" promises. Instead, we give you candid gap analysis, realistic role alignment, and repeatable interview frameworks you own for life.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-navy-700/40 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-navy-900 mb-3">Day-1 Workplace Readiness</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Getting the offer is only half the win. We train you on professional email writing, Teams/Zoom presence, manager updates, and owning deliverables from Week 1.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4-MODULE FLAGSHIP CURRICULUM ==================== -->
+    <section id="curriculum" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Flagship Curriculum</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-3">
+                        The 4-Module MNC Career Launchpad
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                        A structured, practice-first roadmap taking you from scattered applications to confident interviews and polished Day-1 corporate performance.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Curriculum module filter">
+                    <button type="button" role="tab" aria-selected="true" class="module-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all" data-module="all">All Modules</button>
+                    <button type="button" role="tab" aria-selected="false" class="module-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-700/40 hover:text-navy-900 transition-all" data-module="1">01 Clarity</button>
+                    <button type="button" role="tab" aria-selected="false" class="module-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-700/40 hover:text-navy-900 transition-all" data-module="2">02 Interviews</button>
+                    <button type="button" role="tab" aria-selected="false" class="module-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-700/40 hover:text-navy-900 transition-all" data-module="3">03 Etiquette</button>
+                    <button type="button" role="tab" aria-selected="false" class="module-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-700/40 hover:text-navy-900 transition-all" data-module="4">04 Mock Drills</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="curriculum-grid">
+                <!-- Module 1 -->
+                <article class="curriculum-card bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all" data-module-id="1">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">
+                            Module 01 &bull; Foundation
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">Week 1</span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-navy-900 mb-3">
+                        Career Positioning, Resume &amp; LinkedIn Audit
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Stop sending generic resumes into ATS black holes. Align your academic projects, internships, and strengths to real entry-level MNC role expectations.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Role-fit mapping across Ops, Consulting, Tech Support, Analytics &amp; Business roles</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Impact-led resume bullets (turning college tasks into measurable outcomes)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Recruiter-ready LinkedIn profile &amp; cold outreach etiquette</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Module 2 -->
+                <article class="curriculum-card bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all" data-module-id="2">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">
+                            Module 02 &bull; Selection
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">Week 2</span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-navy-900 mb-3">
+                        Interview, GD &amp; HR Round Mastery
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Replace memorized scripts with crisp, structured thinking. Learn what interviewers listen for in "Tell me about yourself", behavioral, and curveball questions.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>STAR storytelling framework for fresher &amp; campus project examples</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Group Discussion (GD) leadership without interrupting or dominating</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Handling gaps, low grades, salary expectations &amp; smart questions to ask</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Module 3 -->
+                <article class="curriculum-card bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all" data-module-id="3">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">
+                            Module 03 &bull; Workplace
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">Week 3</span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-navy-900 mb-3">
+                        Corporate Communication &amp; Office Etiquette
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Master the unspoken rules of MNC teams—so you come across as composed, dependable, and promotion-ready from your very first week on the job.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Crisp business emails, Slack/Teams etiquette &amp; calendar hygiene</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Video call presence, structured status updates &amp; meeting note-taking</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Managing upwards: asking for help, owning mistakes &amp; handling feedback</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Module 4 -->
+                <article class="curriculum-card bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all" data-module-id="4">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">
+                            Module 04 &bull; Capstone
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">Week 4</span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-navy-900 mb-3">
+                        Live Mock Drills &amp; 1-on-1 Feedback Loops
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Put everything into high-pressure practice with simulated hiring panels, detailed scorecards, and a personalized 30-day job-search execution plan.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>1-on-1 recorded HR &amp; hiring-manager mock interviews with line-by-line review</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Real-world email &amp; client escalation simulation exercises</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Personalized readiness scorecard &amp; post-cohort application tracker</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THE MENTORSHIP EDGE ==================== -->
+    <section id="mentorship-edge" class="py-16 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400">The Mentorship Edge</span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+                    Why Small-Batch Mentorship Beats Crowded Webinars
+                </h2>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    You cannot build interview confidence by passively watching 200-person Zoom lectures. Our cohorts are deliberately capped so every learner speaks, practices, and receives direct critique.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Typical Coaching -->
+                <div class="bg-navy-800/60 border border-navy-700 rounded-2xl p-7 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-300 flex items-center justify-center font-bold">✕</span>
+                        <h3 class="font-heading text-xl font-bold text-slate-200">Typical Placement Coaching</h3>
+                    </div>
+                    <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-rose-400 font-bold mt-0.5">&bull;</span>
+                            <span>Pre-recorded videos or 100+ student batches where you never unmute</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-rose-400 font-bold mt-0.5">&bull;</span>
+                            <span>Robotic, memorized answers that MNC interviewers spot in 30 seconds</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-rose-400 font-bold mt-0.5">&bull;</span>
+                            <span>Zero training on corporate email tone, Teams etiquette, or team dynamics</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-rose-400 font-bold mt-0.5">&bull;</span>
+                            <span>Flashy "100% job guarantee" marketing with hidden fine print</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Career Compass Edge -->
+                <div class="bg-navy-800 border-2 border-gold-500/60 rounded-2xl p-7 sm:p-8 shadow-xl shadow-black/20">
+                    <div class="flex items-center justify-between gap-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold">&#10003;</span>
+                            <h3 class="font-heading text-xl font-bold text-white">Career Compass Academy</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 border border-gold-500/30">
+                            Capped Cohorts
+                        </span>
+                    </div>
+                    <ul class="space-y-4 text-sm sm:text-base text-slate-100">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Live interactive cohorts with mandatory speaking &amp; hot-seat practice</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Personalized 1-on-1 mock interview scorecards and honest improvement notes</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Real MNC Day-1 simulations: stakeholder emails, escalations &amp; status calls</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Transparent guidance call first—join only if the program truly fits your goals</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ENROLLMENT PROCESS ==================== -->
+    <section id="enrollment" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Enrollment Process</span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                    Simple, Transparent 4-Step Admission
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    No aggressive sales calls. We start with an honest conversation to make sure our cohort matches your current stage and target roles.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-heading font-extrabold text-base mb-4">01</span>
+                    <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Submit Enquiry</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Fill out the short form below to book a free 15-minute guidance call or request the cohort brochure.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-heading font-extrabold text-base mb-4">02</span>
+                    <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">1-on-1 Fit Check</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Discuss your graduation stream, target MNC roles, and communication gaps with a mentor—candidly.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-heading font-extrabold text-base mb-4">03</span>
+                    <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Select Your Batch</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Confirm your seat in the upcoming live evening or weekend online cohort that fits your schedule.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gold-500 text-navy-950 font-heading font-extrabold text-base mb-4">04</span>
+                    <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Cohort Kickoff</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Receive your pre-work kit, join the live kickoff session, and begin your 4-week transformation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQs SECTION ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Frequently Asked Questions</span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                    Straight Answers Before You Apply
+                </h2>
+                <p class="text-base text-slate-600">
+                    Everything fresh graduates and early-career job seekers usually ask before joining.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-open="true">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-800" aria-expanded="true">
+                        <span class="font-heading font-bold text-base sm:text-lg text-navy-900">Do you offer a 100% job placement guarantee?</span>
+                        <svg class="faq-chevron w-5 h-5 text-navy-900 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                            No—and we are proud to be upfront about it. No ethical academy can "guarantee" an MNC offer without evaluating your effort and market timing. What we do guarantee is rigorous interview practice, honest 1-on-1 feedback, a sharper resume, and corporate communication readiness that dramatically improves your conversion rate.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-800" aria-expanded="false">
+                        <span class="font-heading font-bold text-base sm:text-lg text-navy-900">Who is this program designed for?</span>
+                        <svg class="faq-chevron w-5 h-5 text-navy-900 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Final-year college students, fresh graduates (B.Tech, BBA, B.Com, BA, MBA, MCA), and early-career job seekers (0–2 years experience) preparing for corporate MNC roles who struggle with interview structure, confidence, or workplace communication.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-800" aria-expanded="false">
+                        <span class="font-heading font-bold text-base sm:text-lg text-navy-900">Are the sessions live or pre-recorded? What if I miss a class?</span>
+                        <svg class="faq-chevron w-5 h-5 text-navy-900 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                            All core sessions and mock drills are 100% live online in weekend or evening batches so you can participate actively. Session recordings and templates are shared with the cohort afterwards for revision or occasional missed classes.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-800" aria-expanded="false">
+                        <span class="font-heading font-bold text-base sm:text-lg text-navy-900">Do you teach coding or technical subjects?</span>
+                        <svg class="faq-chevron w-5 h-5 text-navy-900 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                            No—our focus is corporate readiness, career clarity, behavioral/HR interview mastery, and Day-1 workplace etiquette. Even strong technical candidates lose offers due to poor articulation, unstructured answers, or weak professional presence; that is the exact gap we solve.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-open="false">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-800" aria-expanded="false">
+                        <span class="font-heading font-bold text-base sm:text-lg text-navy-900">How do I get the fee details and upcoming batch dates?</span>
+                        <svg class="faq-chevron w-5 h-5 text-navy-900 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Submit the enquiry form below selecting "Request Brochure" or "Book Free Guidance Call". We will share the full syllabus brochure, fee structure, and next cohort calendar directly with you.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">We’re Here to Help</span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">Contact Career Compass</h2>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Have a question about our programs or your next career step? Send us a message and our team will be in touch.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+                        <h3 class="font-heading text-xl font-bold mb-2">Get in touch</h3>
+                        <p class="text-sm text-slate-300 mb-6">Choose the way that works best for you.</p>
+                        <div class="space-y-4">
+                            <a href="mailto:career360compass@gmail.com" class="flex items-center gap-4 rounded-xl border border-navy-700 bg-navy-800/60 p-4 hover:border-gold-400/60 transition-colors">
+                                <span class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="block text-xs text-slate-400">Email us</span>
+                                    <span class="block text-sm sm:text-base font-semibold text-white break-all">career360compass@gmail.com</span>
+                                </span>
+                            </a>
+                            <a href="tel:+919259193317" class="flex items-center gap-4 rounded-xl border border-navy-700 bg-navy-800/60 p-4 hover:border-gold-400/60 transition-colors">
+                                <span class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3l2 5-2 2a16 16 0 006 6l2-2 5 2v3a2 2 0 01-2 2C10.7 21 3 13.3 3 5z"></path></svg>
+                                </span>
+                                <span>
+                                    <span class="block text-xs text-slate-400">Call us</span>
+                                    <span class="block text-base font-semibold text-white">+91 9259193317</span>
+                                </span>
+                            </a>
+                            <a href="https://wa.me/919259193317" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 rounded-xl border border-navy-700 bg-navy-800/60 p-4 hover:border-emerald-400/60 transition-colors">
+                                <span class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 00-8.47 15.03L2 22l5.12-1.34A9.9 9.9 0 1012.04 2zm0 18.1a8.17 8.17 0 01-4.17-1.14l-.3-.18-3.04.8.81-2.97-.2-.31A8.18 8.18 0 1112.04 20.1zm4.49-6.13c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.11-.11.25-.3.37-.44.12-.15.16-.25.25-.42.08-.17.04-.32-.02-.44-.06-.12-.57-1.38-.78-1.89-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.44.06-.67.32-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.21-.06-.1-.23-.17-.48-.29z"/></svg>
+                                </span>
+                                <span>
+                                    <span class="block text-xs text-slate-400">WhatsApp</span>
+                                    <span class="block text-base font-semibold text-white">Chat with our team</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 text-center lg:text-left">We usually respond within one business day.</p>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-9 border border-slate-200 shadow-sm">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-name" class="block text-sm font-semibold text-navy-900 mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+                                <input id="contact-name" name="fullName" type="text" required minlength="2" maxlength="100" autocomplete="name" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-sm font-semibold text-navy-900 mb-1.5">Email Address <span class="text-rose-600">*</span></label>
+                                <input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="contact-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">Mobile Number <span class="text-rose-600">*</span></label>
+                            <input id="contact-phone" name="phone" type="tel" required minlength="8" maxlength="25" autocomplete="tel" inputmode="tel" pattern="[0-9+() .-]{8,25}" title="Enter a phone number containing 8 to 15 digits." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                        </div>
+                        <div>
+                            <label for="contact-subject" class="block text-sm font-semibold text-navy-900 mb-1.5">Subject <span class="text-rose-600">*</span></label>
+                            <input id="contact-subject" name="subject" type="text" required minlength="3" maxlength="150" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                        </div>
+                        <div>
+                            <label for="contact-message" class="block text-sm font-semibold text-navy-900 mb-1.5">Message <span class="text-rose-600">*</span></label>
+                            <textarea id="contact-message" name="message" rows="5" required minlength="10" maxlength="5000" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm resize-y"></textarea>
+                            <p class="mt-1 text-xs text-slate-500">Please provide at least 10 characters (up to 5,000).</p>
+                        </div>
+                        <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                            <label for="contact-website">Leave this field empty</label>
+                            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div id="contact-form-error" role="alert" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700"></div>
+                        <div id="contact-form-success" role="status" aria-live="polite" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
+                            Thank you for contacting Career Compass! Your message has been successfully submitted. Our team will contact you soon.
+                        </div>
+                        <button id="submit-contact-btn" type="submit" class="w-full inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-bold text-navy-950 bg-gold-500 hover:bg-gold-400 disabled:opacity-60 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-navy-900">
+                            <span id="submit-contact-label">Send Message</span>
+                        </button>
+                        <p class="text-xs text-slate-500 text-center">Your information is used only to respond to your message.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== APPLY / GUIDANCE CALL SECTION ==================== -->
+    <section id="apply" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Take the Next Step</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">
+                        Book a Free Guidance Call or Apply for the Cohort
+                    </h2>
+                    <p class="text-base text-slate-600 leading-relaxed mb-8">
+                        Not sure whether the MNC Career Launchpad fits your current background? Start with a free 15-minute clarity call—zero pressure, honest advice.
+                    </p>
+
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-7 space-y-5 shadow-lg">
+                        <h3 class="font-heading text-lg font-bold text-gold-400">What You Get in Your Free Call</h3>
+                        <ul class="space-y-3 text-sm text-slate-200">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Quick feedback on your current job-search strategy &amp; resume direction</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Clarity on whether evening or weekend live batches suit you best</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Complete 4-module syllabus brochure &amp; upcoming batch dates</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t border-navy-700 text-xs text-slate-400">
+                            Typical response time: within 24 business hours via email or WhatsApp.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Column -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-9 border border-slate-200 shadow-sm">
+                        <form id="enquiry-form" novalidate class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="full-name" class="block text-sm font-semibold text-navy-900 mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+                                    <input id="full-name" name="fullName" type="text" required maxlength="100" autocomplete="name" placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                                    <p class="mt-1 text-xs text-rose-600 hidden" data-error-for="full-name"></p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-navy-900 mb-1.5">Email Address <span class="text-rose-600">*</span></label>
+                                    <input id="email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                                    <p class="mt-1 text-xs text-rose-600 hidden" data-error-for="email"></p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="phone" class="block text-sm font-semibold text-navy-900 mb-1.5">Phone / WhatsApp Number <span class="text-rose-600">*</span></label>
+                                    <input id="phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                                    <p class="mt-1 text-xs text-rose-600 hidden" data-error-for="phone"></p>
+                                </div>
+                                <div>
+                                    <label for="current-stage" class="block text-sm font-semibold text-navy-900 mb-1.5">Current Stage <span class="text-rose-600">*</span></label>
+                                    <select id="current-stage" name="currentStage" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                                        <option value="">Select your current stage</option>
+                                        <option value="final-year">Final-Year College Student</option>
+                                        <option value="fresh-grad">Fresh Graduate (Actively Job Hunting)</option>
+                                        <option value="early-career">Early Career (0–2 Years Experience)</option>
+                                        <option value="career-switch">Transitioning to Corporate / MNC Role</option>
+                                    </select>
+                                    <p class="mt-1 text-xs text-rose-600 hidden" data-error-for="current-stage"></p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="enquiry-type" class="block text-sm font-semibold text-navy-900 mb-1.5">How Would You Like to Proceed?</label>
+                                <select id="enquiry-type" name="enquiryType" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm">
+                                    <option value="guidance">Book a Free 15-Min Guidance Call</option>
+                                    <option value="apply">Apply for Next MNC Career Launchpad Cohort</option>
+                                    <option value="brochure">Request Syllabus Brochure &amp; Fee Details</option>
+                                </select>
+                                <p class="mt-1 text-xs text-rose-600 hidden" data-error-for="enquiry-type"></p>
+                            </div>
+
+                            <div>
+                                <label for="goals" class="block text-sm font-semibold text-navy-900 mb-1.5">Target Role or Biggest Challenge (Optional)</label>
+                                <textarea id="goals" name="goals" rows="3" maxlength="1000" placeholder="Share the roles you are targeting or where you feel stuck in interviews..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 text-sm"></textarea>
+                                <p class="mt-1 text-xs text-rose-600 hidden" data-error-for="goals"></p>
+                            </div>
+
+                            <div id="enquiry-form-error" role="alert" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700"></div>
+
+                            <button type="submit" id="submit-enquiry-btn" class="w-full inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-bold text-navy-950 bg-gold-500 hover:bg-gold-400 disabled:opacity-60 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-navy-900">
+                                <span id="submit-enquiry-label">Submit Enquiry</span>
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                            <p class="text-xs text-slate-500 text-center">
+                                Your details stay private and are used solely to respond to your Career Compass Academy enquiry.
+                            </p>
+                        </form>
+
+                        <!-- Confirmation State -->
+                        <div id="enquiry-success" class="hidden text-center py-8 px-4" role="status" aria-live="polite">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading text-2xl font-bold text-navy-900 mb-2">Enquiry Recorded</h3>
+                            <p id="enquiry-ref-badge" class="hidden px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-xs font-bold tracking-wider mb-3"></p>
+                            <p id="enquiry-success-text" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto mb-6"></p>
+                            <button type="button" id="reset-enquiry-btn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-navy-900 bg-white border border-slate-300 hover:bg-slate-100 transition-colors">
+                                Submit Another Enquiry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-300 py-12 border-t border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-10 pb-10 border-b border-navy-800">
+                <div>
+                    <a href="#" class="inline-flex items-center gap-3 group">
+                        <div class="w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-gold-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"></polygon>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-heading font-extrabold text-base text-white block leading-none">Career Compass</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-widest text-gold-400 block mt-0.5">Academy</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-slate-400 mt-4 leading-relaxed max-w-sm">
+                        Live online corporate readiness, interview mastery, and candid 1-on-1 mentorship built for freshers aiming for MNC careers.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#philosophy" class="hover:text-gold-400 transition-colors">Our Approach</a></li>
+                        <li><a href="#curriculum" class="hover:text-gold-400 transition-colors">Flagship Curriculum</a></li>
+                        <li><a href="#mentorship-edge" class="hover:text-gold-400 transition-colors">Mentorship Edge</a></li>
+                        <li><a href="#enrollment" class="hover:text-gold-400 transition-colors">Enrollment Process</a></li>
+                        <li><a href="#faq" class="hover:text-gold-400 transition-colors">FAQs</a></li>
+                        <li><a href="#contact" class="hover:text-gold-400 transition-colors">Contact Us</a></li>
+                        <li><a href="admin.html" class="hover:text-gold-400 transition-colors">Admin Login</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Our Commitment</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        We focus on genuine skill-building, structured mock practice, and Day-1 corporate readiness—never unrealistic placement promises.
+                    </p>
+                    <a href="#apply" data-enquiry-intent="guidance" class="inline-flex items-center text-sm font-semibold text-gold-400 hover:text-gold-300">
+                        Book Free Guidance Call &rarr;
+                    </a>
+                </div>
+
+                <div>
+                    <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Contact</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="mailto:career360compass@gmail.com" class="hover:text-gold-400 transition-colors break-all">career360compass@gmail.com</a></li>
+                        <li><a href="tel:+919259193317" class="hover:text-gold-400 transition-colors">+91 9259193317</a></li>
+                        <li><a href="https://wa.me/919259193317" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Message us on WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>Live Online Corporate Readiness &amp; Mentorship. A Project by Vinay Kumar. &copy; <span id="current-year">2026</span>. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>

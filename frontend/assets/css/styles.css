@@ -1,0 +1,42 @@
+/* Anchor scroll offset for sticky header */
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+/* Subtle custom scrollbar and smooth transitions */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e3e62;
+    border-radius: 4px;
+}
+
+.hero-pattern {
+    background-color: #0B192C;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease-out;
+}
+
+.faq-item[data-open="true"] .faq-answer {
+    grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+    overflow: hidden;
+}
+
+.faq-item[data-open="true"] .faq-chevron {
+    transform: rotate(180deg);
+}
