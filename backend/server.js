@@ -19,6 +19,9 @@ const app = express();
 const PORT = Number.parseInt(process.env.PORT || '5050', 10);
 const frontendDir = path.resolve(__dirname, '../frontend');
 
+// Trust the first reverse proxy (Render, Railway, Fly.io, Nginx) for accurate rate-limit IPs
+app.set('trust proxy', 1);
+
 const allowedOrigins = (process.env.CORS_ORIGIN || '')
     .split(',')
     .map((o) => o.trim())
