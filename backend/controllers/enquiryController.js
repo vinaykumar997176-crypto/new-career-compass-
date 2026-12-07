@@ -58,7 +58,7 @@ async function getEnquiries(req, res, next) {
         }
 
         if (typeof search === 'string' && search.trim().length > 0) {
-            const pattern = new RegExp(escapeRegex(search.trim()), 'i');
+            const pattern = new RegExp(escapeRegex(search.trim().slice(0, 100)), 'i');
             filter.$or = [
                 { fullName: pattern },
                 { email: pattern },

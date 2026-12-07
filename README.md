@@ -1,6 +1,6 @@
 # Career Compass Academy
 
-Career Compass Academy is a full-stack career guidance and enquiry management application.
+Career Compass Academy is a full-stack career guidance, contact, and enquiry management application built with Express, MongoDB (Mongoose), and Tailwind CSS.
 
 ## Project Structure
 
@@ -22,7 +22,8 @@ career-compass/
     │   ├── css/
     │   └── js/
     ├── admin.html
-    └── index.html
+    ├── index.html
+    └── robots.txt
 ```
 
 ## Setup
@@ -34,7 +35,11 @@ cp .env.example .env
 npm run dev
 ```
 
-Update `.env` with your MongoDB, JWT, SMTP, and admin credentials.
+Update `backend/.env` with your MongoDB URI, `JWT_SECRET`, initial admin credentials (`ADMIN_EMAIL`, `ADMIN_PASSWORD`), and Gmail SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` using a Google App Password, and `CONTACT_EMAIL`).
+
+Once running, open:
+- Public Website: `http://localhost:5050`
+- Admin Dashboard: `http://localhost:5050/admin`
 
 ## Run Tests
 

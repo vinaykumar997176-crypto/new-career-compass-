@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const loginEmail = document.getElementById('login-email');
     const loginPassword = document.getElementById('login-password');
+    const togglePasswordBtn = document.getElementById('toggle-password-btn');
     const loginError = document.getElementById('login-error');
     const loginSubmitBtn = document.getElementById('login-submit-btn');
 
@@ -20,9 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const statPending = document.getElementById('stat-pending');
     const statContacted = document.getElementById('stat-contacted');
     const statEnrolled = document.getElementById('stat-enrolled');
+    const kpiCards = document.querySelectorAll('.kpi-card');
     const searchInput = document.getElementById('search-input');
     const statusFilter = document.getElementById('status-filter');
+    const resultsCount = document.getElementById('results-count');
     const refreshBtn = document.getElementById('refresh-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
     const exportCsvBtn = document.getElementById('export-csv-btn');
     const tbody = document.getElementById('enquiries-tbody');
 
@@ -34,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveDetailBtn = document.getElementById('save-detail-btn');
     const detailStatusSelect = document.getElementById('detail-status-select');
     const detailAdminNotes = document.getElementById('detail-admin-notes');
+    const detailNotesCount = document.getElementById('detail-notes-count');
 
     // Delete modal
     const deleteModal = document.getElementById('delete-modal');
@@ -64,6 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
         pending: 'bg-amber-100 text-amber-800 border-amber-200',
         contacted: 'bg-blue-100 text-blue-800 border-blue-200',
         enrolled: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+    };
+
+    const KPI_RING_CLASS = {
+        all: 'ring-navy-900',
+        pending: 'ring-amber-500',
+        contacted: 'ring-blue-500',
+        enrolled: 'ring-emerald-500'
     };
 
     function getToken() {
@@ -134,6 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function syncActiveKpiCard(status) {
+        kpiCards.forEach((card) => {
+            const cardStatus = card.getAttribute('data-kpi-filter');
+            const ringClass = KPI_RING_CLASS[cardStatus] || 'ring-navy-900';
+            const active = cardStatus === status;
+            card.classList.toggle('ring-2', active);
+            card.classList.toggle(ringClass, active);
+        });
+    }
+
     function updateStats(stats = {}) {
         statTotal.textContent = String(stats.total ?? 0);
         statPending.textContent = String(stats.pending ?? 0);
@@ -141,16 +163,52 @@ document.addEventListener('DOMContentLoaded', () => {
         statEnrolled.textContent = String(stats.enrolled ?? 0);
     }
 
+    function renderLoadingRow() {
+        tbody.innerHTML = '';
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'px-6 py-12 text-center text-slate-500';
+        td.textContent = 'Loading enquiries...';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
+    function selectBadgeClass(status) {
+        return `px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer focus:outline-none focus:ring-2 focus:ring-navy-800 ${STATUS_BADGE[status] || STATUS_BADGE.pending}`;
+    }
+
     function renderEnquiries(items) {
         tbody.innerHTML = '';
         exportCsvBtn.disabled = items.length === 0;
+        if (resultsCount) {
+            resultsCount.textContent = `Showing ${items.length} ${items.length === 1 ? 'enquiry' : 'enquiries'}`;
+        }
 
         if (items.length === 0) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
             td.colSpan = 6;
             td.className = 'px-6 py-12 text-center text-slate-500';
-            td.textContent = 'No enquiries match your current filter.';
+
+            const message = document.createElement('p');
+            message.textContent = 'No enquiries match your current filter.';
+            td.appendChild(message);
+
+            if (searchInput.value.trim() || statusFilter.value !== 'all') {
+                const clearBtn = document.createElement('button');
+                clearBtn.type = 'button';
+                clearBtn.className = 'mt-3 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-navy-900 hover:bg-slate-200 transition-colors';
+                clearBtn.textContent = 'Clear filters';
+                clearBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    statusFilter.value = 'all';
+                    syncActiveKpiCard('all');
+                    loadEnquiries().catch((err) => showToast(err.message, 'error'));
+                });
+                td.appendChild(clearBtn);
+            }
+
             tr.appendChild(td);
             tbody.appendChild(tr);
             return;
@@ -168,16 +226,27 @@ document.addEventListener('DOMContentLoaded', () => {
             // Applicant contact
             const applicantTd = document.createElement('td');
             applicantTd.className = 'px-4 py-3.5 align-top';
-            const nameDiv = document.createElement('div');
-            nameDiv.className = 'font-semibold text-navy-900';
-            nameDiv.textContent = item.fullName;
+            const nameRow = document.createElement('div');
+            nameRow.className = 'flex items-center gap-2 flex-wrap';
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'font-semibold text-navy-900';
+            nameSpan.textContent = item.fullName;
+            nameRow.appendChild(nameSpan);
+
+            if (item.adminNotes && item.adminNotes.trim()) {
+                const notesBadge = document.createElement('span');
+                notesBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+                notesBadge.textContent = 'Notes';
+                nameRow.appendChild(notesBadge);
+            }
+
             const emailDiv = document.createElement('div');
-            emailDiv.className = 'text-xs text-slate-600';
+            emailDiv.className = 'text-xs text-slate-600 break-all';
             emailDiv.textContent = item.email;
             const phoneDiv = document.createElement('div');
             phoneDiv.className = 'text-xs text-slate-600';
             phoneDiv.textContent = item.phone;
-            applicantTd.append(nameDiv, emailDiv, phoneDiv);
+            applicantTd.append(nameRow, emailDiv, phoneDiv);
 
             // Stage & Intent
             const metaTd = document.createElement('td');
@@ -194,7 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const statusTd = document.createElement('td');
             statusTd.className = 'px-4 py-3.5 align-top whitespace-nowrap';
             const select = document.createElement('select');
-            select.className = `px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer focus:outline-none focus:ring-2 focus:ring-navy-800 ${STATUS_BADGE[item.status] || STATUS_BADGE.pending}`;
+            select.setAttribute('aria-label', `Status for ${item.fullName}`);
+            select.className = selectBadgeClass(item.status);
             ['pending', 'contacted', 'enrolled'].forEach((s) => {
                 const opt = document.createElement('option');
                 opt.value = s;
@@ -206,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const previousStatus = item.status;
                 const nextStatus = select.value;
                 select.disabled = true;
+                select.className = selectBadgeClass(nextStatus);
                 let updated = false;
                 try {
                     await apiFetch(`/api/enquiries/${encodeURIComponent(item._id)}`, {
@@ -219,6 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } catch (err) {
                     if (!updated) {
                         select.value = previousStatus;
+                        select.className = selectBadgeClass(previousStatus);
                     }
                     showToast(err.message, 'error');
                 } finally {
@@ -261,11 +333,28 @@ document.addEventListener('DOMContentLoaded', () => {
         if (search) params.set('search', search);
         if (status && status !== 'all') params.set('status', status);
 
-        const query = params.toString() ? `?${params.toString()}` : '';
-        const data = await apiFetch(`/api/enquiries${query}`);
-        currentEnquiries = data.enquiries || [];
-        updateStats(data.stats);
-        renderEnquiries(currentEnquiries);
+        syncActiveKpiCard(status || 'all');
+        refreshBtn.disabled = true;
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
+        if (currentEnquiries.length === 0) {
+            renderLoadingRow();
+        }
+
+        try {
+            const query = params.toString() ? `?${params.toString()}` : '';
+            const data = await apiFetch(`/api/enquiries${query}`);
+            currentEnquiries = data.enquiries || [];
+            updateStats(data.stats);
+            renderEnquiries(currentEnquiries);
+        } finally {
+            refreshBtn.disabled = false;
+            if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+        }
+    }
+
+    function updateNotesCount() {
+        if (!detailNotesCount) return;
+        detailNotesCount.textContent = `${detailAdminNotes.value.length} / 1000`;
     }
 
     async function openDetailModal(id) {
@@ -276,16 +365,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.getElementById('detail-ref').textContent = item.referenceId || '';
             document.getElementById('detail-name').textContent = item.fullName || '';
-            document.getElementById('detail-email').textContent = item.email || '';
-            document.getElementById('detail-phone').textContent = item.phone || '';
+
+            const emailLink = document.getElementById('detail-email');
+            emailLink.textContent = item.email || '';
+            emailLink.href = item.email ? `mailto:${item.email}` : '#';
+
+            const phoneLink = document.getElementById('detail-phone');
+            phoneLink.textContent = item.phone || '';
+            phoneLink.href = item.phone ? `tel:${item.phone.replace(/\s+/g, '')}` : '#';
+
             document.getElementById('detail-stage').textContent = STAGE_LABELS[item.currentStage] || item.currentStage;
             document.getElementById('detail-intent').textContent = INTENT_LABELS[item.enquiryType] || item.enquiryType;
             document.getElementById('detail-date').textContent = item.submittedAt ? new Date(item.submittedAt).toLocaleString() : '-';
             document.getElementById('detail-goals').textContent = item.goals || 'No additional notes provided.';
             detailStatusSelect.value = item.status || 'pending';
             detailAdminNotes.value = item.adminNotes || '';
+            updateNotesCount();
 
             detailModal.classList.remove('hidden');
+            detailStatusSelect.focus();
         } catch (err) {
             showToast(err.message, 'error');
         }
@@ -300,11 +398,22 @@ document.addEventListener('DOMContentLoaded', () => {
         pendingDeleteId = item._id;
         deleteModalDesc.textContent = `Are you sure you want to permanently remove enquiry ${item.referenceId} from ${item.fullName} (${item.email})?`;
         deleteModal.classList.remove('hidden');
+        cancelDeleteBtn.focus();
     }
 
     function closeDeleteModal() {
         deleteModal.classList.add('hidden');
         pendingDeleteId = null;
+    }
+
+    if (togglePasswordBtn && loginPassword) {
+        togglePasswordBtn.addEventListener('click', () => {
+            const isHidden = loginPassword.type === 'password';
+            loginPassword.type = isHidden ? 'text' : 'password';
+            togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
+            togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+            togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
     }
 
     [loginEmail, loginPassword].forEach((input) => {
@@ -317,16 +426,22 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         loginError.classList.add('hidden');
+
+        const email = loginEmail.value.trim();
+        const password = loginPassword.value;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) {
+            loginError.textContent = 'Please enter a valid admin email and password.';
+            loginError.classList.remove('hidden');
+            return;
+        }
+
         loginSubmitBtn.disabled = true;
         loginSubmitBtn.textContent = 'Signing in...';
 
         try {
             const data = await apiFetch('/api/auth/login', {
                 method: 'POST',
-                body: JSON.stringify({
-                    email: loginEmail.value.trim(),
-                    password: loginPassword.value
-                })
+                body: JSON.stringify({ email, password })
             });
 
             setToken(data.token);
@@ -356,6 +471,15 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Signed out.');
     });
 
+    // Clickable KPI stat filters
+    kpiCards.forEach((card) => {
+        card.addEventListener('click', () => {
+            const targetStatus = card.getAttribute('data-kpi-filter') || 'all';
+            statusFilter.value = targetStatus;
+            loadEnquiries().catch((err) => showToast(err.message, 'error'));
+        });
+    });
+
     // Search & filter listeners
     searchInput.addEventListener('input', () => {
         clearTimeout(searchDebounceTimer);
@@ -373,6 +497,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(() => showToast('Enquiries refreshed.'))
             .catch((err) => showToast(err.message, 'error'));
     });
+
+    detailAdminNotes.addEventListener('input', updateNotesCount);
 
     // Detail update form
     detailUpdateForm.addEventListener('submit', async (event) => {
@@ -440,17 +566,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // CSV Export
-    const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    // CSV Export with UTF-8 BOM and formula-injection guard on free-text cells
+    const csvCell = (val, sanitizeFormula = false) => {
+        let str = String(val ?? '');
+        if (sanitizeFormula && /^[=@\t\r]/.test(str)) {
+            str = `'${str}`;
+        }
+        return `"${str.replace(/"/g, '""')}"`;
+    };
+
     exportCsvBtn.addEventListener('click', () => {
         if (currentEnquiries.length === 0) return;
         const header = ['Ref ID', 'Full Name', 'Email', 'Phone', 'Stage', 'Intent', 'Status', 'Goals', 'Admin Notes', 'Submitted At'];
         const rows = currentEnquiries.map((e) =>
-            [e.referenceId, e.fullName, e.email, e.phone, e.currentStage, e.enquiryType, e.status, e.goals, e.adminNotes, e.submittedAt]
-                .map(csvCell)
-                .join(',')
+            [
+                csvCell(e.referenceId),
+                csvCell(e.fullName, true),
+                csvCell(e.email, true),
+                csvCell(e.phone),
+                csvCell(e.currentStage),
+                csvCell(e.enquiryType),
+                csvCell(e.status),
+                csvCell(e.goals, true),
+                csvCell(e.adminNotes, true),
+                csvCell(e.submittedAt)
+            ].join(',')
         );
-        const blob = new Blob([[header.map(csvCell).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const csvContent = `\uFEFF${[header.map((h) => csvCell(h)).join(','), ...rows].join('\n')}`;
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;

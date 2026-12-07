@@ -35,7 +35,12 @@ app.use(
 app.use(
     cors({
         origin(origin, callback) {
-            if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+            const isLocalDevOrigin =
+                process.env.NODE_ENV !== 'production' &&
+                typeof origin === 'string' &&
+                /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
+            if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin) || isLocalDevOrigin) {
                 return callback(null, true);
             }
             return callback(Object.assign(new Error('Origin not allowed by CORS.'), { statusCode: 403 }));
@@ -96,10 +101,34 @@ async function startServer() {
 }
 
 if (require.main === module) {
-    startServer().catch((err) => {
-        console.error('Failed to start server:', err.message);
-        process.exit(1);
-    });
+    let activeServer;
+
+    const shutdown = (signal) => {
+        console.log(`Received ${signal}. Shutting down gracefully...`);
+        const closeDb = () =>
+            mongoose.connection
+                .close(false)
+                .then(() => process.exit(0))
+                .catch(() => process.exit(1));
+
+        if (activeServer) {
+            activeServer.close(() => closeDb());
+        } else {
+            closeDb();
+        }
+    };
+
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+
+    startServer()
+        .then((server) => {
+            activeServer = server;
+        })
+        .catch((err) => {
+            console.error('Failed to start server:', err.message);
+            process.exit(1);
+        });
 }
 
 module.exports = { app, startServer };

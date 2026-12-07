@@ -5,6 +5,30 @@ function notFoundHandler(req, res, next) {
             error: `API endpoint not found: ${req.method} ${req.originalUrl}`
         });
     }
+    if (req.method === 'GET' && req.accepts('html')) {
+        return res.status(404).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Career Compass Academy</title>
+    <style>
+        body { font-family: Inter, -apple-system, sans-serif; background: #f8fafc; color: #0b192c; margin: 0; display: grid; place-items: center; min-height: 100vh; padding: 1.5rem; }
+        .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 2rem; max-width: 28rem; text-align: center; box-shadow: 0 10px 25px rgba(11,25,44,.06); }
+        h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+        p { color: #475569; margin: 0 0 1.5rem; line-height: 1.5; }
+        a { display: inline-block; background: #f59e0b; color: #070f1e; font-weight: 700; text-decoration: none; padding: .75rem 1.25rem; border-radius: .75rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Page Not Found</h1>
+        <p>The page you requested does not exist on Career Compass Academy.</p>
+        <a href="/">Return to Home</a>
+    </div>
+</body>
+</html>`);
+    }
     return next();
 }
 

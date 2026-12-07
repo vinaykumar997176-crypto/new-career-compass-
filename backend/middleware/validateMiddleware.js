@@ -11,7 +11,7 @@ function validateEnquiryInput(req, res, next) {
     const enquiryType = typeof body.enquiryType === 'string' ? body.enquiryType.trim() : 'guidance';
     const goals = typeof body.goals === 'string' ? body.goals.trim() : '';
 
-    if (fullName.length < 2 || fullName.length > 100) {
+    if (fullName.length < 2 || fullName.length > 100 || /[\u0000-\u001f\u007f]/.test(fullName)) {
         errors['full-name'] = 'Please enter your full name (2–100 characters).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
@@ -27,7 +27,7 @@ function validateEnquiryInput(req, res, next) {
     if (!INTENTS.includes(enquiryType)) {
         errors['enquiry-type'] = 'Please select a valid enquiry option.';
     }
-    if (goals.length > 1000) {
+    if (goals.length > 1000 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(goals)) {
         errors.goals = 'Please keep your message under 1000 characters.';
     }
 
